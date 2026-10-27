@@ -78,10 +78,8 @@ def copy_to_clipboard(text):
     subprocess.run(cmd, input=data, check=True)
 
 
-def main(argv=None):
-    parser = argparse.ArgumentParser(
-        prog="filetree", description="Print a directory's file tree, optionally copying it."
-    )
+def add_arguments(parser):
+    """Register the filetree options on ``parser`` (shared by ``notes filetree``)."""
     parser.add_argument("path", nargs="?", default=".", help="directory to show (default: .)")
     parser.add_argument("-c", "--copy", action="store_true", help="copy the tree to the clipboard")
     parser.add_argument("-o", "--output", metavar="FILE", help="write the tree to FILE")
@@ -93,8 +91,9 @@ def main(argv=None):
         "-i", "--ignore", action="append", default=[], metavar="PATTERN",
         help="extra name pattern to ignore (repeatable, e.g. '*.pyc')",
     )
-    args = parser.parse_args(argv)
 
+
+def run(args, parser):
     root = Path(args.path)
     if not root.is_dir():
         parser.error(f"not a directory: {root}")
@@ -111,6 +110,14 @@ def main(argv=None):
     if not (args.output or args.copy):
         sys.stdout.reconfigure(encoding="utf-8")
         print(tree)
+
+
+def main(argv=None):
+    parser = argparse.ArgumentParser(
+        prog="filetree", description="Print a directory's file tree, optionally copying it."
+    )
+    add_arguments(parser)
+    run(parser.parse_args(argv), parser)
 
 
 if __name__ == "__main__":
