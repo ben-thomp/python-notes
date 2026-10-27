@@ -17,5 +17,8 @@ classifiers = [
     "Programming Language :: Python :: 3",
 ]
 
+[project.scripts]
+filetree = "python_notes.filetree:main"
+
 [project.urls]
 Repository = "https://github.com/ben-thomp/python-notes"
