@@ -17,5 +17,10 @@ classifiers = [
     "Programming Language :: Python :: 3",
 ]
 
+[project.scripts]
+notes = "python_notes.cli:main"
+python-notes = "python_notes.cli:main"
+python_notes = "python_notes.cli:main"
+
 [project.urls]
 Repository = "https://github.com/ben-thomp/python-notes"
