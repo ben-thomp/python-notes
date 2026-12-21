@@ -2,7 +2,7 @@
 
 import argparse
 
-from . import __version__, filetree
+from . import __version__, filetree, sync
 
 
 def main(argv=None):
@@ -16,6 +16,14 @@ def main(argv=None):
     )
     filetree.add_arguments(tree)
     tree.set_defaults(func=lambda args: filetree.run(args, tree))
+
+    sync_parser = commands.add_parser(
+        "sync", help="commit, rebase and push a notes folder",
+        description="Commit every change, rebase onto the upstream branch and push. "
+        "Stops without pushing if local and remote changes conflict.",
+    )
+    sync.add_arguments(sync_parser)
+    sync_parser.set_defaults(func=sync.run)
 
     args = parser.parse_args(argv)
     args.func(args)
